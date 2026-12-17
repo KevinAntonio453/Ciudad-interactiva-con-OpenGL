@@ -16,6 +16,10 @@ public class clase2 extends clase1 {
     protected float velocidad = 0; // Unidades por segundo; un valor negativo significa reversa.
     protected boolean camaraAerea = false; // false: seguir el auto; true: observar toda la ciudad.
     protected static final float RADIO_AUTO = 1.65f; // Radio que contiene al vehículo para las colisiones.
+    protected float chataX = -30; 
+    protected float chataZ = 32.2f; 
+    protected float chataAngulo = 0; 
+    protected boolean sw= true;
 
     // ==================== 2. TECLADO Y REINICIO ====================
 
@@ -39,6 +43,9 @@ public class clase2 extends clase1 {
         autoZ = 30; // Recupera la coordenada Z de inicio.
         angulo = 0; // Orienta el frente hacia -Z.
         velocidad = 0; // Detiene cualquier movimiento previo.
+        chataX = -30; 
+        chataZ = 32.2f;
+        chataAngulo = 0; 
     }
 
     // ==================== 3. MOVIMIENTO POR CUADRO ====================
@@ -68,14 +75,25 @@ public class clase2 extends clase1 {
         velocidad = Math.max(-6, Math.min(16
             , velocidad)); // Limita la reversa a -6 y el avance a 16.
         float direccion = 0; // Sin dirección presionada el volante permanece recto.
-
-        if (pulsada(GLFW_KEY_A) || pulsada(GLFW_KEY_LEFT)) { // Comprueba el giro hacia la izquierda.
+            if (pulsada(GLFW_KEY_LEFT_SHIFT)||pulsada(GLFW_KEY_RIGHT_SHIFT)) {
+             if (pulsada(GLFW_KEY_LEFT)) { // Comprueba la flecha izquierda.
+            orbita -= deltaTime; // Reduce el ángulo a razón de un radián por segundo.
+            }
+            if (pulsada(GLFW_KEY_RIGHT)) { // Comprueba la flecha derecha.
+                orbita += deltaTime; // Aumenta el ángulo a la misma velocidad.
+            }
+            
+        }else{
+             if (pulsada(GLFW_KEY_A) || pulsada(GLFW_KEY_LEFT)) { // Comprueba el giro hacia la izquierda.
             direccion += 1; // Selecciona el sentido positivo de rotación.
         }
 
         if (pulsada(GLFW_KEY_D) || pulsada(GLFW_KEY_RIGHT)) { // Comprueba el giro hacia la derecha.
             direccion -= 1; // Selecciona el sentido negativo de rotación.
         }
+            
+        }
+       
 
         angulo += direccion * velocidad * 0.11f * deltaTime; // Gira según la velocidad; en reversa invierte el giro.
         float frenteX = -(float) Math.sin(angulo); // Obtiene la componente X del frente del vehículo.
@@ -89,6 +107,26 @@ public class clase2 extends clase1 {
         } else { // La posición propuesta invadiría una manzana o saldría del mapa.
             velocidad = 0; // Detiene el auto conservando su última posición válida.
         }
+
+     
+                // dist al auto en X y Z:
+            float dx = autoX - chataX ;
+            float dz = autoZ - chataZ;
+
+            // 2. La chata gira apuntando directamente al auto:
+            chataAngulo = (float) Math.atan2(-dx, -dz);
+
+          
+            float sigX = autoX + (float) Math.sin(chataAngulo) * 2.2f;
+            float sigZ = autoZ + (float) Math.cos(chataAngulo) * 2.2f;
+
+            
+            if (puedeCircular(sigX, sigZ)) {
+                chataX = sigX;
+                chataZ = sigZ;
+            } else {
+                velocidad = 0;
+            }
 
         actualizarTitulo(); // Muestra los controles y la velocidad actual.
     }
@@ -165,7 +203,15 @@ public class clase2 extends clase1 {
     @Override // Amplía el dibujo de clase1 sin copiar su código.
     protected void escena() {
         super.escena(); // Dibuja asfalto, calles, edificios y parques.
+        
+        if (pulsada(GLFW_KEY_J)) {
+            sw = !sw;
+        }
+        if (sw) {
+            dibujarChata();
+        }
         dibujarAuto(); // Añade el modelo del vehículo sobre la ciudad.
+        
     }
 
     /** Construye el auto con cajas; argumentos: posición XYZ, tamaño XYZ y color RGB. */
@@ -184,8 +230,37 @@ public class clase2 extends clase1 {
         float[] ladosFaros = {-0.55f, 0.55f}; // Define la separación lateral de las luces.
         for (float x : ladosFaros) { // Repite el dibujo para ambos lados.
             pieza(x, 0.68f, -1.32f, 0.38f, 0.2f, 0.07f, 1, 0.95f, 0.65f); // Dibuja un faro delantero claro.
-            pieza(x, 0.68f, 1.32f, 0.35f, 0.17f, 0.07f, 0.85f, 0.05f, 0.05f); // Dibuja una luz trasera roja.
+            pieza(x, 0.68f, 1.32f, 0.35f, 0.17f, 0.07f, 0.055f, 0.065f, 0.08f); // Dibuja una luz trasera roja.
         }
+    }
+   
+    protected void dibujarChata() {
+       
+        piezaChata(0, 0.40f, -0.9f, 0.12f, 0.12f, 1.0f, 0.25f, 0.25f, 0.25f);
+
+       
+        piezaChata(0, 0.50f, 0, 1.65f, 0.20f, 2.2f,0.95f, 0.24f, 0.12f);
+
+    
+        piezaChata(-0.80f, 0.70f, 0, 0.08f, 0.35f, 2.2f, 0.95f, 0.24f, 0.12f); //  izquierda
+        piezaChata( 0.80f, 0.70f, 0, 0.08f, 0.35f, 2.2f, 0.95f, 0.24f, 0.12f); // derecha
+        piezaChata(0, 0.70f, 1.05f, 1.65f, 0.35f, 0.08f, 0.95f, 0.24f, 0.12f);  // Baranda trasera
+
+        float[] Ruedas = {-0.90f, 0.90f};
+        for (float x : Ruedas) {
+            piezaChata(x, 0.38f, 0, 0.24f, 0.58f, 0.6f, 0.055f, 0.065f, 0.08f);
+        }
+
+      
+    }
+
+    
+    protected void piezaChata(float x, float y, float z, float sx, float sy, float sz, float r, float g, float b) {
+        float coseno = (float) Math.cos(chataAngulo); 
+        float seno = (float) Math.sin(chataAngulo);
+        float mundoX = chataX + coseno * x + seno * z; 
+        float mundoZ = chataZ - seno * x + coseno * z;
+        cajaGirada(mundoX, y, mundoZ, sx, sy, sz, r, g, b, chataAngulo);
     }
 
     /** Transforma una pieza del espacio local del auto al espacio de la ciudad. */

@@ -76,7 +76,7 @@ public class clase1 {
     private final Map<String, Integer> uniforms = new HashMap<>(); // Evita buscar repetidamente el mismo uniform.
 
     protected static final int[][] MAPA = { // Matriz: 0 = calle, 1 = edificio, 2 = parque.
-         {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, // Fila 0: calle norte.
+        {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, // Fila 0: calle norte.
         {0, 1, 0, 1, 0, 2, 0, 1, 0, 1, 0}, // Fila 1: manzanas.
         {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, // Fila 2: avenida.
         {0, 2, 0, 1, 0, 1, 0, 1, 0, 2, 0}, // Fila 3: manzanas.

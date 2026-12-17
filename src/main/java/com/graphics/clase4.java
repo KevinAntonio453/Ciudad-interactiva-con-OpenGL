@@ -29,7 +29,8 @@ public class clase4 extends clase3 {
    private static final float[][] DESTINOS = { // Paradas en la red vial ampliada
         {50, -50},  // Primera entrega: avenida exterior noreste
         {-50, -50}, // Segunda entrega: avenida exterior noroeste
-        {-30, 30}   // Tercera entrega: regreso al punto inicial
+        {-30, 30},
+        {-10, 10}   // Tercera entrega: regreso al punto inicial
     };
 
     // ==================== 2. CONTROLES Y REINICIO ====================
@@ -142,9 +143,9 @@ public class clase4 extends clase3 {
         for (float desplazamientoX : posiciones) { // Selecciona el lado izquierdo o derecho del parque.
             for (float desplazamientoZ : posiciones) { // Selecciona el lado delantero o trasero.
                 float arbolX = x + desplazamientoX; // Convierte el desplazamiento local en coordenada X mundial.
-                float arbolZ = z + desplazamientoZ; // Convierte el desplazamiento local en coordenada Z mundial.
+                float arbolZ = z + desplazamientoZ; // Convierte el desplazamiento local en coordenada Z mundial.   
                 caja(arbolX, 1.2f, arbolZ, 0.35f, 2, 0.35f, 0.38f, 0.22f, 0.12f); // Dibuja el tronco marrón.
-                caja(arbolX, 2.7f, arbolZ, 2, 2.3f, 2, 0.12f, 0.42f, 0.23f); // Dibuja la copa verde del árbol.
+                caja(arbolX, 2.7f, arbolZ, 2, 2.3f, 2,0.95f, 0.65f, 0.75f); // Dibuja la copa verde del árbol.
             }
         }
         caja(x, 0.65f, z, 3, 0.25f, 0.8f, 0.55f, 0.30f, 0.13f); // Dibuja el asiento de madera del banco.

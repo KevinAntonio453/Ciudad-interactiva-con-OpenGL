@@ -90,7 +90,7 @@ public class clase3 extends clase2 {
             if (noche) { // Las bombillas aparentan estar encendidas únicamente de noche.
                 entero("uEmision", 1); // Evita que la bombilla sea oscurecida por la iluminación.
             }
-            caja(x, y, z, 0.7f, 0.35f, 0.7f, 1, 0.83f, 0.42f); // Dibuja la bombilla de color cálido.
+            caja(x, y, z, 0.7f, 0.35f, 0.7f, 0.88f, 0.94f, 1.0f); // Dibuja la bombilla de color cálido.
             entero("uEmision", 0); // Restablece el material normal para el siguiente objeto.
         }
     }
